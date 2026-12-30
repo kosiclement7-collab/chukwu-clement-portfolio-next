@@ -84,7 +84,7 @@ export default function Portfolio() {
    <div className="filter-row" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?"filter active":"filter"} onClick={()=>setFilter(f)}>{f}</button>)}</div>
    <div className="projects-grid">{shown.map((p,i)=><motion.article layout key={p.title} className="project-card" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.35,delay:i*.035}}>
     <button className="project-visual" onClick={()=>setSelected(p)} aria-label={"View details for "+p.title}>
-     {p.image ? <img src={base+p.image} alt={p.title+" preview"}/> : <div className="neip-art"><span>NEIP</span><small>NIGERIA ENERGY<br/>INTELLIGENCE PLATFORM</small><b>36 + FCT</b></div>}
+     {p.title==="Integrated Three-Statement Financial Model" ? <div className="financial-art"><div className="financial-art-top"><span>FINANCIAL MODEL</span><b>2023—2030</b></div><div className="financial-art-title">Three statements.<br/><em>One connected model.</em></div><div className="financial-art-chart"><i/><i/><i/><i/><i/><i/><i/><i/></div><div className="financial-art-bottom"><span>INCOME STATEMENT</span><span>BALANCE SHEET</span><span>CASH FLOW</span></div></div> : p.image ? <img src={base+p.image} alt={p.title+" preview"}/> : <div className="neip-art"><span>NEIP</span><small>NIGERIA ENERGY<br/>INTELLIGENCE PLATFORM</small><b>36 + FCT</b></div>}
      <span className="visual-arrow">↗</span>
     </button>
     <div className="project-info"><div className="project-type">{p.type}</div><h3>{p.title}</h3><p>{p.description}</p><div className="project-foot"><span>{p.tools}</span><button onClick={()=>setSelected(p)}>Explore project ↗</button></div></div>
