@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#102d4d"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#7dd3fc" stroke-opacity=".08" stroke-width="1"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<circle cx="1000" cy="130" r="170" fill="#2563eb" opacity=".18" filter="url(#glow)"/>
+<circle cx="1050" cy="470" r="190" fill="#06b6d4" opacity=".12" filter="url(#glow)"/>
+<rect x="76" y="74" width="7" height="482" rx="3.5" fill="url(#accent)"/>
+<text x="120" y="174" fill="#7dd3fc" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" letter-spacing="6">PORTFOLIO · 2026</text>
+<text x="116" y="275" fill="#f8fafc" font-family="Arial,Helvetica,sans-serif" font-size="68" font-weight="700">CHUKWU CLEMENT</text>
+<rect x="120" y="310" width="540" height="4" rx="2" fill="url(#accent)"/>
+<text x="120" y="375" fill="#e2e8f0" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="600">Data Analyst  |  Full-Stack Developer</text>
+<text x="120" y="435" fill="#94a3b8" font-family="Arial,Helvetica,sans-serif" font-size="23">SQL  ·  Financial Modelling  ·  React  ·  Vue  ·  Node.js</text>
+<g transform="translate(850 190)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="0" y="0" width="245" height="210" rx="18" stroke="#7dd3fc" stroke-opacity=".4" stroke-width="2" fill="#0b1d33" fill-opacity=".72"/>
+ <path d="M28 165V125H67V95H106V112H145V58H184V78H216" stroke="url(#accent)" stroke-width="7"/>
+ <path d="M28 178H216" stroke="#64748b" stroke-opacity=".7" stroke-width="2"/>
+ <rect x="28" y="24" width="62" height="8" rx="4" fill="#38bdf8" opacity=".8"/>
+ <rect x="28" y="43" width="112" height="6" rx="3" fill="#64748b" opacity=".7"/>
+ <circle cx="184" cy="58" r="8" fill="#818cf8" stroke="none"/>
+ <rect x="26" y="236" width="104" height="55" rx="10" fill="#0b1d33" stroke="#38bdf8" stroke-opacity=".5"/>
+ <rect x="143" y="236" width="104" height="55" rx="10" fill="#0b1d33" stroke="#818cf8" stroke-opacity=".5"/>
+ <path d="M50 274L64 258L78 268L98 248" stroke="#38bdf8" stroke-width="4"/>
+ <path d="M165 270H185V252H205V264H225" stroke="#818cf8" stroke-width="4"/>
+</g>
+<text x="120" y="555" fill="#64748b" font-family="Arial,Helvetica,sans-serif" font-size="18" letter-spacing="3">INSIGHT  •  ENGINEERING  •  IMPACT</text>
+</svg>
