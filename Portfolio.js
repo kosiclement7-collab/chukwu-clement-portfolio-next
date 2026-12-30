@@ -1,0 +1,102 @@
+"use client";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
+
+const base = "https://raw.githubusercontent.com/kosiclement7-collab/kosiclement7-collab.github.io/main/";
+const projects = [
+ {title:"Sales Dashboard",type:"Data Analytics",tools:"Excel",image:"excel-dashboard.jpg",description:"An Excel dashboard designed to analyse sales performance, revenue, products and business trends.",links:[["View workbook","https://1drv.ms/x/c/ef7c90b6be4537af/IQAySVTpl6BiT5c_KVGmx37HAWshQVceRJx692VkHZ5F2Wg?e=anMk2e&nav=MTVfezAwMDAwMDAwLTAwMDEtMDAwMC0wMzAwLTAwMDAwMDAwMDAwMH0"]]},
+ {title:"SQL Data Analysis",type:"Data Analytics",tools:"SQL · SQLite",image:"sql-analysis.jpg",description:"A database analysis project exploring customer, sales and business data to generate useful insights.",links:[["Project page","https://kosiclement7-collab.github.io/sql-project.html"],["GitHub repository","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io"]]},
+ {title:"DataPro Analytics Dashboard",type:"Web Development",tools:"HTML · CSS · JavaScript · Chart.js",image:"datapro-dashboard.jpg",description:"An interactive analytics dashboard featuring CSV import, dynamic KPIs, interactive charts, filtering and drill-down analysis.",links:[["Live dashboard","https://kosiclement7-collab.github.io/datapro-analytics-dashboard/"]]},
+ {title:"Portfolio Backend API",type:"Web Development",tools:"Node.js · Express · REST API",image:"backend-api.jpg",description:"A Node.js and Express backend API powering the portfolio contact form and supporting backend integrations.",links:[["View API","https://chukwu-clement-portfolio-api.onrender.com"]]},
+ {title:"Nigeria Inflation & Cost-of-Living Analysis",type:"Data Analytics",tools:"Excel · OneDrive",image:"inflation-dashboard.jpg",description:"Analysis of essential goods and services prices in Nigeria from January to July 2026, including monthly averages and price movements.",links:[["View analysis","https://1drv.ms/x/c/ef7c90b6be4537af/IQAySVTpl6BiT5c_KVGmx37HAWshQVceRJx692VkHZ5F2Wg?e=anMk2e"]]},
+ {title:"Personal & Business Dashboard App",type:"Full-Stack",tools:"Node.js · Express · PostgreSQL · JWT",image:"dashboard-app.jpg",description:"A multi-user application for tracking personal finances and business performance, with secure authentication and PostgreSQL-backed dashboards.",links:[["View project","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io"]]},
+ {title:"Loan Portfolio Analysis & Risk Dashboard",type:"Data Analytics",tools:"SQL · SQLite · Excel",image:"loan-portfolio-dashboard.jpg",description:"A loan portfolio analysis with 24 SQL queries, repayment and default KPIs, outstanding balances, monthly trends and customer risk analysis.",links:[["View dashboard","https://1drv.ms/x/c/ef7c90b6be4537af/IQCFrGgK2c4yQZKJuWMvNinCASK5llNrz6FNcI__L45PVAk?e=jP6kVh&nav=MTVfezAwMDAwMDAwLTAwMDEtMDAwMC0wNjAwLTAwMDAwMDAwMDAwMH0"],["View SQL analysis","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io/blob/main/Loan_Portfolio_Analysis.sql"]]},
+ {title:"Lendly",type:"Full-Stack",tools:"Base44 · Fintech",image:"lendflow-dashboard.jpg",description:"A fintech loan wallet application for tracking loan disbursements, repayments, collections and portfolio risk.",links:[["Live application","https://adorable-lend-flow-core.base44.app"]]},
+ {title:"Integrated Three-Statement Financial Model",type:"Financial Modelling",tools:"Excel · Financial Modelling",image:"financial-model-dashboard.jpg",description:"An integrated Income Statement, Balance Sheet and Cash Flow model with historical financials, projections, DCF valuation and scenario analysis.",links:[["View financial model","https://1drv.ms/x/c/ef7c90b6be4537af/IQBWgRhx0frqQoLo-4gidQ60AUOrCzEUsFoqxdEkVjLH-uI?e=KyMgV1"]]},
+ {title:"Nigeria Energy Intelligence Platform (NEIP)",type:"Full-Stack",tools:"React · Node.js · Supabase · PostgreSQL · PostGIS · Leaflet",image:"",description:"A full-stack energy intelligence prototype with a Nigeria map, state-level indicators, dashboards, data exploration and administrator CSV uploads. Demonstration datasets are not official energy statistics.",links:[["Live platform","https://neip-backend.vercel.app"],["Frontend source","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io"],["Backend source","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io"]]}
+];
+const skills = [
+ ["Analytics","Excel","SQL","Power BI","Python","Data visualisation","Data quality"],
+ ["Development","JavaScript","React","Vue","Node.js","Express.js","REST APIs"],
+ ["Data & Cloud","PostgreSQL","Supabase","PostGIS","Authentication","Git & GitHub"],
+ ["Finance & Delivery","Financial modelling","Three-statement models","DCF","Project management"]
+];
+const filters = ["All","Data Analytics","Financial Modelling","Full-Stack","Web Development"];
+
+function SectionTitle({eyebrow,title,desc}) {
+ return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{desc && <p>{desc}</p>}</div>;
+}
+export default function Portfolio() {
+ const [menuOpen,setMenuOpen] = useState(false);
+ const [filter,setFilter] = useState("All");
+ const [selected,setSelected] = useState(null);
+ const [form,setForm] = useState({name:"",email:"",message:""});
+ const [status,setStatus] = useState("");
+ const [sending,setSending] = useState(false);
+ const shown = filter === "All" ? projects : projects.filter(p=>p.type===filter);
+ async function submit(e) {
+  e.preventDefault(); setStatus(""); setSending(true);
+  try {
+   const endpoint = process.env.NEXT_PUBLIC_CONTACT_API || "https://chukwu-clement-portfolio-api.onrender.com/api/contact";
+   const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
+   const data = await response.json().catch(()=>({}));
+   if (!response.ok || !data.success) throw new Error(data.message || "Unable to send your message. Please try again.");
+   setStatus("Thank you. Your message has been sent successfully."); setForm({name:"",email:"",message:""});
+  } catch(err) { setStatus(err.message || "Unable to connect to the server. Please try again later."); }
+  finally { setSending(false); }
+ }
+ const closeMenu=()=>setMenuOpen(false);
+ return <main>
+  <header className="site-header">
+   <a className="brand" href="#home"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a>
+   <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?"✕":"☰"}</button>
+   <nav className={menuOpen?"nav-links open":"nav-links"}>
+    {["About","Skills","Projects","Contact"].map(x=><a key={x} href={"#"+x.toLowerCase()} onClick={closeMenu}>{x}</a>)}
+    <ThemeToggle/>
+   </nav>
+  </header>
+
+  <section className="hero page-wrap" id="home">
+   <div className="hero-gridline" aria-hidden="true"/>
+   <div className="hero-copy">
+    <p className="eyebrow">DATA ANALYST <span>·</span> FULL-STACK DEVELOPER <span>·</span> FINANCIAL MODELLING</p>
+    <p className="hero-kicker">BUILDING WITH DATA. THINKING IN SYSTEMS.</p>
+    <h1>Chukwu<br/><em>Clement.</em></h1>
+    <div className="hero-bottom">
+     <p className="hero-intro">I turn data into decisions and ideas into useful digital products — with analytical thinking, thoughtful design and precise engineering.</p>
+     <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <span>↗</span></a><a className="button button-outline" href="#contact">Let’s work together</a><a className="button button-outline" href="https://kosiclement7-collab.github.io/Clement_Kosisochukwu_CV.docx" target="_blank" rel="noreferrer">Download CV ↓</a></div>
+    </div>
+    <div className="hero-meta"><span><i className="status-dot"/> Open to opportunities</span><span>Nigeria · Open to remote work</span><a href="mailto:kosiclement7@gmail.com">kosiclement7@gmail.com ↗</a></div>
+   </div>
+   <div className="hero-image-wrap"><img src={base+"profile.jpg"} alt="Chukwu Clement" className="profile-photo"/><div className="image-note">DATA × TECHNOLOGY<br/>PRACTICAL SOLUTIONS</div></div>
+  </section>
+
+  <section className="about-section page-wrap section-pad" id="about">
+   <SectionTitle eyebrow="01 / ABOUT" title="A little about how I work." desc="A quantitative foundation, a practical approach to technology, and a focus on solving meaningful problems."/>
+   <div className="about-grid"><div><h3>Turning complexity into clarity.</h3><p>I am a Mathematics graduate from Lagos State University (LASU), with practical project experience in data analytics, financial modelling, business intelligence and web development.</p><p>My work combines quantitative reasoning, SQL analysis, dashboard development, financial modelling and full-stack application development. I enjoy transforming complex information into useful insights and building technology solutions that address real-world challenges.</p></div><aside className="facts-card"><div><span>EDUCATION</span><strong>B.Sc. Mathematics</strong><small>Lagos State University (LASU)</small></div><div><span>FOCUS</span><strong>Analytics · Finance · Engineering</strong></div><div><span>CERTIFICATION</span><strong>Certificate in Project Management</strong></div></aside></div>
+  </section>
+
+  <section className="skills-section section-pad" id="skills"><div className="page-wrap"><SectionTitle eyebrow="02 / CAPABILITIES" title="Tools for thoughtful work." desc="Technical skills and tools used across analytics, financial modelling, business intelligence and application development."/><div className="skills-grid">{skills.map(([group,...items])=><article className="skill-card" key={group}><span className="skill-index">{group}</span><div className="skill-tags">{items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div><div className="cert-strip"><span>PROFESSIONAL DEVELOPMENT</span><strong>Certificate in Project Management</strong></div></div></section>
+
+  <section className="projects-section page-wrap section-pad" id="projects">
+   <SectionTitle eyebrow="03 / SELECTED WORK" title="Projects built to be useful." desc="A selection of practical work across data, finance and full-stack development. Explore the project details and open the live work."/>
+   <div className="filter-row" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?"filter active":"filter"} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+   <div className="projects-grid">{shown.map((p,i)=><motion.article layout key={p.title} className="project-card" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.35,delay:i*.035}}>
+    <button className="project-visual" onClick={()=>setSelected(p)} aria-label={"View details for "+p.title}>
+     {p.image ? <img src={base+p.image} alt={p.title+" preview"}/> : <div className="neip-art"><span>NEIP</span><small>NIGERIA ENERGY<br/>INTELLIGENCE PLATFORM</small><b>36 + FCT</b></div>}
+     <span className="visual-arrow">↗</span>
+    </button>
+    <div className="project-info"><div className="project-type">{p.type}</div><h3>{p.title}</h3><p>{p.description}</p><div className="project-foot"><span>{p.tools}</span><button onClick={()=>setSelected(p)}>Explore project ↗</button></div></div>
+   </motion.article>)}</div>
+  </section>
+
+  <section className="contact-section section-pad" id="contact"><div className="page-wrap contact-grid"><div><SectionTitle eyebrow="04 / CONTACT" title="Have a good problem to solve?" desc="I’m interested in data, finance and software opportunities. Tell me what you’re building."/><a className="contact-email" href="mailto:kosiclement7@gmail.com">kosiclement7@gmail.com ↗</a><p className="contact-location">Based in Nigeria · Available for remote and onsite opportunities</p><div className="social-links"><a href="https://github.com/kosiclement7-collab" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+   <form className="contact-form" onSubmit={submit}><label>Your name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>What would you like to discuss?<textarea required rows="5" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Write your message..."/></label><button className="button button-primary" disabled={sending}>{sending?"Sending…":"Send message ↗"}</button>{status&&<p className="form-status" role="status">{status}</p>}</form>
+  </div></section>
+
+  <footer className="site-footer page-wrap"><a className="brand" href="#home"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a><span>© {new Date().getFullYear()} Chukwu Clement. Built with intention.</span><a href="#home">Back to top ↑</a></footer>
+
+  <AnimatePresence>{selected&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setSelected(null)}><motion.div className="project-modal" initial={{y:25,scale:.98}} animate={{y:0,scale:1}} exit={{y:20,scale:.98}} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)} aria-label="Close project details">✕</button><span className="eyebrow">{selected.type}</span><h2>{selected.title}</h2><p>{selected.description}</p><div className="modal-tools"><strong>TOOLS & TECHNOLOGIES</strong><span>{selected.tools}</span></div><div className="modal-links">{selected.links.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div></motion.div></motion.div>}</AnimatePresence>
+ </main>;
+}
