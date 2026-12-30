@@ -48,6 +48,7 @@ export default function Portfolio() {
  }
  const closeMenu=()=>setMenuOpen(false);
  return <main>
+  <div className="dashboard-wallpaper" aria-hidden="true"><div className="wallpaper-grid"/><div className="wallpaper-scan"/><div className="wallpaper-orbit orbit-one"/><div className="wallpaper-orbit orbit-two"/><div className="wallpaper-bars">{[28,46,35,62,42,78,54,88,66,96,58,74].map((h,i)=><i key={i} style={{"--bar-height":h+"%"}}/>)}</div><span className="wallpaper-label label-one">LIVE DATA / 01</span><span className="wallpaper-label label-two">SYSTEM MONITOR</span></div>
   <header className="site-header">
    <a className="brand" href="#home"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a>
    <button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?"✕":"☰"}</button>
