@@ -63,7 +63,7 @@ export default function Portfolio() {
    <div className="hero-copy">
     <p className="eyebrow">DATA ANALYST <span>·</span> FULL-STACK DEVELOPER <span>·</span> FINANCIAL MODELLING</p>
     <p className="hero-kicker">BUILDING WITH DATA. THINKING IN SYSTEMS.</p>
-    <h1>Chukwu<br/><em>Clement.</em></h1>
+    <h1>Chukwu<br/><em>Clement</em></h1>
     <div className="hero-bottom">
      <p className="hero-intro">I turn data into decisions and ideas into useful digital products — with analytical thinking, thoughtful design and precise engineering.</p>
      <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <span>↗</span></a><a className="button button-outline" href="#contact">Let’s work together</a><a className="button button-outline" href="https://kosiclement7-collab.github.io/Clement_Kosisochukwu_CV.docx" target="_blank" rel="noreferrer">Download CV ↓</a></div>
