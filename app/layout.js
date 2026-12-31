@@ -3,12 +3,16 @@ import { ThemeProvider } from "next-themes";
 
 export const metadata = {
   title: "Chukwu Clement | Data Analyst & Full-Stack Developer",
-  description: "Chukwu Clement builds analytical dashboards, financial models, full-stack applications and data platforms.",
+  description: "Chukwu Clement is a Nigeria-based Data Analyst and Full-Stack Developer building SQL analyses, business dashboards, financial models and web applications.",
+  keywords: ["Chukwu Clement","Data Analyst Nigeria","Full-Stack Developer Nigeria","SQL","Power BI","React","Vue","Node.js","Financial Modelling"],
+  alternates: { canonical: "https://chukwu-clement-portfolio-rust.vercel.app/" },
+  robots: { index: true, follow: true },
   metadataBase: new URL("https://chukwu-clement-portfolio-rust.vercel.app"),
   openGraph: {
     title: "Chukwu Clement | Data Analyst & Full-Stack Developer",
     description: "Data analytics, financial modelling and full-stack development.",
     type: "website",
+    url: "https://chukwu-clement-portfolio-rust.vercel.app/",
     images: [
       {
         url: "/portfolio-cover.svg",
