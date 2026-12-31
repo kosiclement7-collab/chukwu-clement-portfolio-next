@@ -166,3 +166,16 @@
   transform:translate(-50%,-50%);
   text-align:center;
 }
+
+/* Caption: horizontal centre, positioned low enough to avoid the face */
+.profile-frame .image-note{
+  left:50%;
+  right:auto;
+  top:auto;
+  bottom:22px;
+  transform:translateX(-50%);
+  text-align:center;
+}
+@media(max-width:680px){
+  .profile-frame .image-note{bottom:16px}
+}
