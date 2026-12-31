@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
@@ -34,6 +34,8 @@ export default function Portfolio() {
  const [form,setForm] = useState({name:"",email:"",message:""});
  const [status,setStatus] = useState("");
  const [sending,setSending] = useState(false);
+ const [scrollProgress,setScrollProgress] = useState(0);
+ useEffect(()=>{const update=()=>{const root=document.documentElement;const max=root.scrollHeight-root.clientHeight;setScrollProgress(max>0?window.scrollY/max:0)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[]);
  const shown = filter === "All" ? projects : projects.filter(p=>p.type===filter);
  async function submit(e) {
   e.preventDefault(); setStatus(""); setSending(true);
@@ -48,6 +50,7 @@ export default function Portfolio() {
  }
  const closeMenu=()=>setMenuOpen(false);
  return <main>
+  <div className="scroll-progress" aria-hidden="true"><span style={{transform:"scaleX("+scrollProgress+")"}}/></div>
   <div className="dashboard-wallpaper" aria-hidden="true"><div className="wallpaper-grid"/><div className="wallpaper-scan"/><div className="wallpaper-orbit orbit-one"/><div className="wallpaper-orbit orbit-two"/><div className="wallpaper-bars">{[28,46,35,62,42,78,54,88,66,96,58,74].map((h,i)=><i key={i} style={{"--bar-height":h+"%"}}/>)}</div><span className="wallpaper-label label-one">LIVE DATA / 01</span><span className="wallpaper-label label-two">SYSTEM MONITOR</span></div>
   <header className="site-header">
    <a className="brand" href="#home"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a>
@@ -63,11 +66,13 @@ export default function Portfolio() {
    <div className="hero-copy">
     <p className="eyebrow">DATA ANALYST <span>·</span> FULL-STACK DEVELOPER <span>·</span> FINANCIAL MODELLING</p>
     <p className="hero-kicker">BUILDING WITH DATA. THINKING IN SYSTEMS.</p>
+    <motion.div className="hero-orbit-label" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}} transition={{delay:.8,duration:.7}}><span>AVAILABLE FOR SELECT PROJECTS</span><i/></motion.div>
     <h1>Chukwu<br/><em>Clement</em></h1>
     <div className="hero-bottom">
      <p className="hero-intro">I turn data into decisions and ideas into useful digital products — with analytical thinking, thoughtful design and precise engineering.</p>
      <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <span>↗</span></a><a className="button button-outline" href="#contact">Let’s work together</a><a className="button button-outline" href="https://kosiclement7-collab.github.io/Clement_Kosisochukwu_CV.docx" target="_blank" rel="noreferrer">Download CV ↓</a></div>
     </div>
+    <div className="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><i/></div>
     <div className="hero-meta"><span><i className="status-dot"/> Open to opportunities</span><span>Nigeria · Open to remote work</span><a href="mailto:kosiclement7@gmail.com">kosiclement7@gmail.com ↗</a></div>
    </div>
    <div className="hero-image-wrap"><img src={base+"profile.jpg"} alt="Chukwu Clement" className="profile-photo"/><div className="image-note">DATA × TECHNOLOGY<br/>PRACTICAL SOLUTIONS</div><motion.span className="float-tag float-tag-one" animate={{y:[0,-12,0],rotate:[-5,-2,-5]}} transition={{duration:5,repeat:Infinity,ease:"easeInOut"}}>SQL · ANALYTICS</motion.span><motion.span className="float-tag float-tag-two" animate={{y:[0,10,0],rotate:[4,1,4]}} transition={{duration:6,repeat:Infinity,ease:"easeInOut"}}>REACT · NODE.JS</motion.span><motion.span className="float-tag float-tag-three" animate={{y:[0,-8,0],x:[0,5,0]}} transition={{duration:4.5,repeat:Infinity,ease:"easeInOut"}}>FINANCIAL MODELLING</motion.span><motion.div className="float-orbit-card" animate={{y:[0,-7,0]}} transition={{duration:5.5,repeat:Infinity,ease:"easeInOut"}}><i/><span>BUILDING<br/>WHAT MATTERS</span><b>CC / 01</b></motion.div></div>
