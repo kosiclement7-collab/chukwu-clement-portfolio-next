@@ -130,3 +130,16 @@
   .hero-image-wrap{width:70%;margin:36px auto 0}
   .floating-tech-tags{width:100%;max-width:100%;margin-inline:0}
 }
+
+/* Match the technology row exactly to the portrait frame */
+@media(min-width:681px){
+  .hero-image-wrap{margin-right:0}
+  .floating-tech-tags{
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding-inline:0;
+    justify-content:space-between;
+  }
+}
