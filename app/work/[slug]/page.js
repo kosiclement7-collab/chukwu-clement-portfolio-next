@@ -58,6 +58,7 @@ export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
   const project = cases[slug];
   if (!project) return <main className="page-wrap case-study-page"><h1>Project not found.</h1><a className="back-link" href="/#projects">← Back to projects</a></main>;
+  const preview = slug === "neip" ? "https://kosiclement7-collab.github.io/neip-energy-intelligence/" : slug === "business-dashboard" ? "https://kosiclement7-collab.github.io/dashboard-app/" : null;
   return <main className="case-study-page">
     <header className="site-header"><a className="brand" href="/"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a><a className="back-link" href="/#projects">← All projects</a></header>
     <section className="case-study-hero page-wrap">
@@ -67,6 +68,7 @@ export default async function CaseStudyPage({ params }) {
       <div className="case-study-meta"><span>PROJECT CASE STUDY</span><span>TOOLS: {project.stack}</span></div>
       <div className="case-study-actions">{project.links.map(([label,url])=><a key={label} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
     </section>
+    {preview && <section className="case-study-live page-wrap"><div className="case-study-live-heading"><span className="eyebrow">INTERACTIVE DEMONSTRATION</span><a href={preview} target="_blank" rel="noreferrer">Open full application ↗</a></div><div className="case-study-live-frame"><iframe src={preview} title={project.title+" interactive demonstration"} loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin allow-popups" referrerPolicy="strict-origin-when-cross-origin"/></div><p className="case-study-live-note">The embedded application is an external live demonstration. If the host prevents embedding, use “Open full application”.</p></section>}
     <div className="case-study-content page-wrap">
       <article className="case-study-body">
         <section><h2>Project context</h2><p>{project.context}</p></section>
