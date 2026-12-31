@@ -67,3 +67,26 @@
 @keyframes cue-line{0%,100%{transform:scaleX(.45);opacity:.5}50%{transform:scaleX(1);opacity:1}}
 @media(max-width:680px){.hero-orbit-label{font-size:7px;margin-top:17px}.hero-scroll-cue{margin-top:20px}.scroll-progress{height:2px}.case-study-hero::after{width:75vw;height:75vw;right:-25%}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-image-wrap,.hero-scroll-cue i{animation:none!important}.hero-image-wrap{filter:none!important}}
+
+
+/* Floating technology chips now sit beneath the portrait */
+.hero-image-wrap{display:flex;flex-direction:column;align-items:center;gap:24px;width:min(390px,94%);margin-right:2%;overflow:visible}
+.profile-frame{position:relative;width:100%;isolation:isolate}
+.profile-frame .profile-photo{display:block;width:100%}
+.profile-frame .image-note{z-index:2}
+.floating-tech-tags{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;width:112%;margin:0 auto;padding:0 4px}
+.floating-tech-tags .float-tag{position:relative;inset:auto;display:inline-flex;white-space:normal;text-align:center;justify-content:center;max-width:100%;font-size:8px;padding:11px 13px}
+.floating-tech-tags .float-tag-two{background:var(--accent);color:white}
+.floating-tech-tags .float-orbit-card{position:relative;inset:auto;width:74px;height:74px;flex:0 0 74px;font-size:6px}
+.floating-tech-tags .float-orbit-card b{font-size:6px}
+.modal-preview-actions{margin:22px 0 12px}
+.modal-preview-actions .button{cursor:pointer}
+.modal-live-preview{margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.preview-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.13em;color:var(--muted)}
+.preview-bar a{color:var(--accent);font-weight:700;letter-spacing:0}
+.modal-live-preview iframe{display:block;width:100%;height:min(68vh,620px);border:0;background:white}
+.project-modal{width:min(780px,calc(100% - 28px));max-height:90vh;overflow:auto}
+.project-modal .modal-links{display:flex;flex-wrap:wrap;gap:12px}
+.project-modal .modal-links a{overflow-wrap:anywhere}
+@media(max-width:900px){.hero-image-wrap{width:min(340px,82%);margin:40px auto 0}.floating-tech-tags{width:112%}}
+@media(max-width:680px){.hero-image-wrap{width:70%;margin:36px auto 0;gap:18px}.floating-tech-tags{width:128%;gap:7px}.floating-tech-tags .float-tag{font-size:7px;padding:9px 10px}.floating-tech-tags .float-orbit-card{width:64px;height:64px;flex-basis:64px}.modal-live-preview iframe{height:58vh}.preview-bar{font-size:8px;padding:11px}.project-modal{padding:28px 20px}}
