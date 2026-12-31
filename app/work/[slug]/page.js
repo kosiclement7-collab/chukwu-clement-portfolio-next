@@ -1,4 +1,24 @@
 const cases = {
+  "sales-dashboard": {
+    category: "Data analytics · Sales performance", title: "Sales Performance Dashboard",
+    summary: "An Excel dashboard project for reviewing revenue, order volume, units sold and product and location performance.",
+    context: "The project uses a sample sales dataset to organise core commercial measures into a dashboard that supports quick performance review.",
+    approach: ["Structured sample data for analysis of revenue, units, orders and average order value.", "Built dashboard views for product and location performance.", "Highlighted the Lagos sales contribution for geographic comparison.", "Presented the analysis in an Excel workbook for direct inspection."],
+    stack: "Excel · Sales analysis · KPI reporting",
+    result: "The sample dataset contains ₦9,783,000 in revenue across 20 orders and 102 units. These are project-dataset figures, not verified client business results.",
+    note: "The figures describe the sample dataset used in the portfolio project.",
+    links: [["View workbook","https://1drv.ms/x/c/ef7c90b6be4537af/IQAySVTpl6BiT5c_KVGmx37HAWshQVceRJx692VkHZ5F2Wg?e=anMk2e"]]
+  },
+  "sql-analysis": {
+    category: "Data analytics · SQL", title: "SQL Data Analysis",
+    summary: "A SQL project exploring customer, sales and business data to answer structured analytical questions.",
+    context: "The project demonstrates a query-led workflow for investigating relational data and turning results into useful business observations.",
+    approach: ["Used SQL queries to explore supplied customer and sales data.", "Applied relational querying and aggregations to answer business questions.", "Organised the work into a readable project walkthrough.", "Linked the analysis to its source files for inspection."],
+    stack: "SQL · SQLite · Relational querying",
+    result: "The project provides a query-based analysis and public walkthrough; no external business impact is claimed.",
+    note: "Review the linked project page and repository for the underlying queries and analysis.",
+    links: [["Project walkthrough","https://kosiclement7-collab.github.io/sql-project.html"],["Source repository","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io"]]
+  },
   neip: {
     category: "Full-stack · Energy intelligence",
     title: "Nigeria Energy Intelligence Platform",
@@ -6,6 +26,7 @@ const cases = {
     context: "The challenge called for a responsive public-facing energy intelligence experience combining a Nigeria state map, indicator visualisations, an indicator database and an administrative dataset-upload workflow.",
     approach: ["Built a React-based interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
     stack: "React · JavaScript · Node.js · Supabase · PostgreSQL · PostGIS · Leaflet · Chart.js",
+    result: "Delivered a working prototype with a Nigeria map, 37 state/FCT records, dashboard views and CSV-oriented data-management workflow.",
     note: "This is a demonstration prototype. Its synthetic demonstration indicators must not be interpreted as official Nigerian energy statistics.",
     links: [["Live platform","https://kosiclement7-collab.github.io/neip-energy-intelligence/"],["Frontend repository","https://github.com/kosiclement7-collab/neip-energy-intelligence"],["Backend repository","https://github.com/kosiclement7-collab/neip-backend"]]
   },
@@ -16,6 +37,7 @@ const cases = {
     context: "The project explores how a single application can support different users with secure access to personal and business dashboard views.",
     approach: ["Implemented a Node.js and Express backend.", "Used PostgreSQL for persistent application data.", "Added JWT-based authentication to support protected user access.", "Built a deployed application interface for interacting with the dashboard."],
     stack: "Node.js · Express · PostgreSQL · JWT · JavaScript",
+    result: "Delivered a deployed dashboard project with a Node/Express backend, PostgreSQL data storage and JWT-based authentication work.",
     note: "The project description is limited to the implemented features and technologies listed in the portfolio.",
     links: [["Live application","https://kosiclement7-collab.github.io/dashboard-app/"],["Source repository","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io/tree/main/dashboard-app"]]
   },
@@ -26,6 +48,7 @@ const cases = {
     context: "The analysis is structured to make key portfolio questions easier to investigate, including repayment behaviour, defaults, outstanding exposure and changes over time.",
     approach: ["Developed 24 SQL queries to investigate portfolio and repayment data.", "Produced KPI views for repayment, default and outstanding balances.", "Examined monthly trends and customer risk patterns.", "Presented the analysis through an Excel dashboard."],
     stack: "SQL · SQLite · Excel",
+    result: "Produced 24 SQL analytical queries, portfolio KPI views and an Excel dashboard for reviewing repayment, default, outstanding balances and customer patterns.",
     note: "The dashboard and queries are analytical project work; no external portfolio performance claims are made here.",
     links: [["View dashboard","https://1drv.ms/x/c/ef7c90b6be4537af/IQCFrGgK2c4yQZKJuWMvNinCASK5llNrz6FNcI__L45PVAk?e=jP6kVh"],["SQL analysis","https://github.com/kosiclement7-collab/kosiclement7-collab.github.io/blob/main/Loan_Portfolio_Analysis.sql"]]
   },
@@ -36,6 +59,7 @@ const cases = {
     context: "The model brings the three core financial statements into one integrated structure so that historical performance, projected results and valuation assumptions can be reviewed together.",
     approach: ["Organised historical financials and forecast periods in an integrated model.", "Connected the Income Statement, Balance Sheet and Cash Flow Statement.", "Included discounted cash flow valuation.", "Included scenario analysis around WACC and terminal growth assumptions."],
     stack: "Excel · Three-statement modelling · Forecasting · DCF",
+    result: "Built an integrated three-statement structure with forecast periods, DCF valuation and WACC-versus-terminal-growth sensitivity analysis.",
     note: "Open the workbook to inspect the model structure and assumptions directly.",
     links: [["View financial model","https://1drv.ms/x/c/ef7c90b6be4537af/IQBWgRhx0frqQoLo-4gidQ60AUOrCzEUsFoqxdEkVjLH-uI?e=KyMgV1"]]
   }
@@ -73,6 +97,7 @@ export default async function CaseStudyPage({ params }) {
       <article className="case-study-body">
         <section><h2>Project context</h2><p>{project.context}</p></section>
         <section><h2>Implementation overview</h2><ul>{project.approach.map((item)=><li key={item}>{item}</li>)}</ul></section>
+        {project.result && <section><h2>Deliverables & outcome</h2><p>{project.result}</p></section>}
         <section><h2>Technology</h2><p>{project.stack}</p></section>
         <section><h2>Notes</h2><p>{project.note}</p></section>
       </article>
