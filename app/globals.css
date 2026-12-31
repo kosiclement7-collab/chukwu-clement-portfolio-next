@@ -179,3 +179,11 @@
 @media(max-width:680px){
   .profile-frame .image-note{bottom:16px}
 }
+
+/* Sit the centred caption directly against the bottom edge of the portrait */
+.profile-frame .image-note{
+  bottom:0;
+}
+@media(max-width:680px){
+  .profile-frame .image-note{bottom:0}
+}
