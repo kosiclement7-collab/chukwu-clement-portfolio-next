@@ -143,3 +143,16 @@
     justify-content:space-between;
   }
 }
+
+/* Overlay the portrait caption on the image's right edge */
+.profile-frame{position:relative}
+.profile-frame .image-note{
+  position:absolute;
+  right:-18px;
+  bottom:24px;
+  left:auto;
+  z-index:3;
+}
+@media(max-width:680px){
+  .profile-frame .image-note{right:-12px;bottom:18px}
+}
