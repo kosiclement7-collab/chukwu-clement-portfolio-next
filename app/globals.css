@@ -156,3 +156,13 @@
 @media(max-width:680px){
   .profile-frame .image-note{right:-12px;bottom:18px}
 }
+
+/* Centre the DATA × TECHNOLOGY label over the profile photo */
+.profile-frame .image-note{
+  left:50%;
+  right:auto;
+  top:50%;
+  bottom:auto;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
