@@ -25,7 +25,7 @@ The contact form currently preserves the endpoint used by the original portfolio
 Project preview images and the profile image load from the existing public GitHub repository. The project data and external project links are maintained in `components/Portfolio.js`.
 
 ## Before going live
-- Verify the OneDrive links for the Loan Portfolio workbook and Three-Statement Financial Model; the original website's public link metadata did not expose their full individual URLs.
-- Replace the LinkedIn placeholder URL in `components/Portfolio.js` with your actual profile URL.
+- Verify each live project, OneDrive workbook and contact endpoint periodically; external providers may change availability.
+- Add your LinkedIn profile URL to the contact links once the exact public profile URL is confirmed.
 - Confirm the contact API's CORS configuration accepts the new Vercel domain.
 - Replace the SQL project page and project source links with their dedicated repositories if you create separate repos.
