@@ -70,7 +70,7 @@ export default function Portfolio() {
     </div>
     <div className="hero-meta"><span><i className="status-dot"/> Open to opportunities</span><span>Nigeria · Open to remote work</span><a href="mailto:kosiclement7@gmail.com">kosiclement7@gmail.com ↗</a></div>
    </div>
-   <div className="hero-image-wrap"><img src={base+"profile.jpg"} alt="Chukwu Clement" className="profile-photo"/><div className="image-note">DATA × TECHNOLOGY<br/>PRACTICAL SOLUTIONS</div></div>
+   <div className="hero-image-wrap"><img src={base+"profile.jpg"} alt="Chukwu Clement" className="profile-photo"/><div className="image-note">DATA × TECHNOLOGY<br/>PRACTICAL SOLUTIONS</div><motion.span className="float-tag float-tag-one" animate={{y:[0,-12,0],rotate:[-5,-2,-5]}} transition={{duration:5,repeat:Infinity,ease:"easeInOut"}}>SQL · ANALYTICS</motion.span><motion.span className="float-tag float-tag-two" animate={{y:[0,10,0],rotate:[4,1,4]}} transition={{duration:6,repeat:Infinity,ease:"easeInOut"}}>REACT · NODE.JS</motion.span><motion.span className="float-tag float-tag-three" animate={{y:[0,-8,0],x:[0,5,0]}} transition={{duration:4.5,repeat:Infinity,ease:"easeInOut"}}>FINANCIAL MODELLING</motion.span><motion.div className="float-orbit-card" animate={{y:[0,-7,0]}} transition={{duration:5.5,repeat:Infinity,ease:"easeInOut"}}><i/><span>BUILDING<br/>WHAT MATTERS</span><b>CC / 01</b></motion.div></div>
   </section>
 
   <section className="about-section page-wrap section-pad" id="about">
@@ -97,6 +97,8 @@ export default function Portfolio() {
   <section className="contact-section section-pad" id="contact"><div className="page-wrap contact-grid"><div><SectionTitle eyebrow="05 / CONTACT" title="Have a good problem to solve?" desc="I’m interested in data, finance and software opportunities. Tell me what you’re building."/><a className="contact-email" href="mailto:kosiclement7@gmail.com">kosiclement7@gmail.com ↗</a><p className="contact-location">Based in Nigeria · Available for remote and onsite opportunities</p><div className="social-links"><a href="https://github.com/kosiclement7-collab" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
    <form className="contact-form" onSubmit={submit}><label>Your name<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>What would you like to discuss?<textarea required rows="5" value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Write your message..."/></label><button className="button button-primary" disabled={sending}>{sending?"Sending…":"Send message ↗"}</button>{status&&<p className="form-status" role="status">{status}</p>}</form>
   </div></section>
+
+  <a className="floating-contact" href="#contact"><span className="floating-contact-dot"/><span>Let’s talk</span><b>↗</b></a>
 
   <footer className="site-footer page-wrap"><a className="brand" href="#home"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a><span>© {new Date().getFullYear()} Chukwu Clement. Built with intention.</span><a href="#home">Back to top ↑</a></footer>
 
