@@ -187,3 +187,14 @@
 @media(max-width:680px){
   .profile-frame .image-note{bottom:0}
 }
+
+
+/* Place the profile caption below the floating technology tags */
+.hero-image-wrap > .image-note{
+  position:relative;
+  inset:auto;
+  transform:none;
+  align-self:center;
+  margin:0;
+  text-align:center;
+}
