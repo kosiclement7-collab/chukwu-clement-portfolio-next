@@ -26,10 +26,10 @@ const cases = {
     title: "Nigeria Energy Intelligence Platform",
     summary: "A map-led prototype for exploring state-level electricity and energy indicators across Nigeria, with public dashboards and an administrative data workflow.",
     context: "The challenge called for a responsive public-facing energy intelligence experience combining a Nigeria state map, indicator visualisations, an indicator database and an administrative dataset-upload workflow.",
-    contribution: "Team project. My responsibility was Admin/Data Management Developer: the admin portal, dataset uploads, approval workflows and permissions. This case study distinguishes my assigned work from the wider team platform.",
-    approach: ["The team delivered a React-based interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
+    contribution: "This published NEIP prototype is my solo-developed project. I independently built the current implementation, including the frontend, backend integration, Supabase data layer, Nigeria state map, dashboard views and administrator data-management workflow. A separate official team version is currently in development; it is not the version represented by this live demo.",
+    approach: ["Built the React interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
     stack: "React · JavaScript · Node.js · Supabase · PostgreSQL · PostGIS · Leaflet · Chart.js",
-    result: "Delivered a working prototype with a Nigeria map, 37 state/FCT records, dashboard views and CSV-oriented data-management workflow.",
+    result: "Independently delivered a working solo prototype with a Nigeria map, 37 state/FCT records, dashboard views and a CSV-oriented data-management workflow.",
     note: "This is a demonstration prototype. Its synthetic demonstration indicators must not be interpreted as official Nigerian energy statistics.",
     links: [["Live platform","https://kosiclement7-collab.github.io/neip-energy-intelligence/"],["Frontend repository","https://github.com/kosiclement7-collab/neip-energy-intelligence"],["Backend repository","https://github.com/kosiclement7-collab/neip-backend"]]
   },
