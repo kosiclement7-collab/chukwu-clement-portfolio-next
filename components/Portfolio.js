@@ -36,6 +36,34 @@ const skills = [
 ];
 const filters = ["All","Data Analytics","Financial Modelling","Full-Stack","Web Development"];
 
+const skillIcons = {
+ "Excel":"https://cdn.simpleicons.org/microsoftexcel/217346",
+ "SQL":"https://api.iconify.design/mdi/database-search.svg?color=%234169E1",
+ "Power BI":"https://cdn.simpleicons.org/powerbi/F2C811",
+ "Python":"https://cdn.simpleicons.org/python/3776AB",
+ "Data visualisation":"https://api.iconify.design/mdi/chart-box-outline.svg?color=%230D9488",
+ "Data quality":"https://api.iconify.design/mdi/clipboard-check-outline.svg?color=%23D97706",
+ "JavaScript":"https://cdn.simpleicons.org/javascript/F7DF1E",
+ "React":"https://cdn.simpleicons.org/react/61DAFB",
+ "Vue":"https://cdn.simpleicons.org/vuedotjs/4FC08D",
+ "Node.js":"https://cdn.simpleicons.org/nodedotjs/339933",
+ "Express.js":"https://cdn.simpleicons.org/express/222222",
+ "REST APIs":"https://api.iconify.design/mdi/api.svg?color=%237C3AED",
+ "PostgreSQL":"https://cdn.simpleicons.org/postgresql/4169E1",
+ "Supabase":"https://cdn.simpleicons.org/supabase/3FCF8E",
+ "PostGIS":"https://api.iconify.design/mdi/map-marker-radius.svg?color=%23336791",
+ "Authentication":"https://api.iconify.design/mdi/shield-lock-outline.svg?color=%230F766E",
+ "Git & GitHub":"https://cdn.simpleicons.org/github/181717",
+ "Financial modelling":"https://api.iconify.design/mdi/finance.svg?color=%2316A34A",
+ "Three-statement models":"https://api.iconify.design/mdi/file-chart-outline.svg?color=%2316A34A",
+ "DCF":"https://api.iconify.design/mdi/chart-timeline-variant.svg?color=%2316A34A",
+ "Project management":"https://api.iconify.design/mdi/clipboard-list-outline.svg?color=%237C3AED"
+};
+function SkillTag({name}) {
+ return <span className="skill-tag"><img src={skillIcons[name]} alt="" aria-hidden="true" loading="lazy"/><span>{name}</span></span>;
+}
+
+
 function SectionTitle({eyebrow,title,desc}) {
  return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{desc && <p>{desc}</p>}</div>;
 }
@@ -98,7 +126,7 @@ export default function Portfolio() {
    <div className="about-grid"><div><h3>Turning complexity into clarity.</h3><p>I am a Mathematics graduate from Lagos State University (LASU), with practical project experience in data analytics, financial modelling, business intelligence and web development.</p><p>My work combines quantitative reasoning, SQL analysis, dashboard development, financial modelling and full-stack application development. I enjoy transforming complex information into useful insights and building technology solutions that address real-world challenges.</p></div><aside className="facts-card"><div><span>EDUCATION</span><strong>B.Sc. Mathematics</strong><small>Lagos State University (LASU)</small></div><div><span>FOCUS</span><strong>Analytics · Finance · Engineering</strong></div><div><span>CERTIFICATION</span><strong>Certificate in Project Management</strong></div></aside></div>
   </section>
 
-  <section className="skills-section section-pad" id="skills"><div className="page-wrap"><SectionTitle eyebrow="02 / CAPABILITIES" title="Tools for thoughtful work." desc="Technical skills and tools used across analytics, financial modelling, business intelligence and application development."/><div className="skills-grid">{skills.map(([group,...items])=><article className="skill-card" key={group}><span className="skill-index">{group}</span><div className="skill-tags">{items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div><div className="cert-strip"><span>PROFESSIONAL DEVELOPMENT</span><strong>Certificate in Project Management</strong></div></div></section>
+  <section className="skills-section section-pad" id="skills"><div className="page-wrap"><SectionTitle eyebrow="02 / CAPABILITIES" title="Tools for thoughtful work." desc="Technical skills and tools used across analytics, financial modelling, business intelligence and application development."/><div className="skills-grid">{skills.map(([group,...items])=><article className="skill-card" key={group}><span className="skill-index">{group}</span><div className="skill-tags">{items.map(s=><SkillTag key={s} name={s}/>)}</div></article>)}</div><div className="cert-strip"><span>PROFESSIONAL DEVELOPMENT</span><strong>Certificate in Project Management</strong></div></div></section>
 
   <section className="services-section section-pad" id="services"><div className="page-wrap"><SectionTitle eyebrow="03 / WHAT I DO" title="Analysis, software and financial solutions." desc="Practical support for teams that need clearer information, better financial decisions or useful digital products."/><div className="services-grid"><article className="service-card"><span>01</span><h3>Data analytics & business intelligence</h3><p>SQL analysis, KPI reporting, data cleaning and interactive dashboards that help teams understand performance.</p><small>SQL · Excel · Dashboards · Reporting</small></article><article className="service-card"><span>02</span><h3>Full-stack web development</h3><p>Design and development of responsive web applications, frontend interfaces, backend APIs, database integrations and secure authentication.</p><small>React · Vue · Node.js · PostgreSQL</small></article><article className="service-card"><span>03</span><h3>Financial modelling</h3><p>Integrated financial statements, forecasting, DCF valuation and scenario analysis to support planning and evaluation.</p><small>Excel · Three-statement models · DCF</small></article></div></div></section>
 
