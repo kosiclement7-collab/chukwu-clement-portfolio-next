@@ -27,7 +27,7 @@ const cases = {
     summary: "A map-led prototype for exploring state-level electricity and energy indicators across Nigeria, with public dashboards and an administrative data workflow.",
     context: "The challenge called for a responsive public-facing energy intelligence experience combining a Nigeria state map, indicator visualisations, an indicator database and an administrative dataset-upload workflow.",
     contribution: "Team project. My responsibility was Admin/Data Management Developer: the admin portal, dataset uploads, approval workflows and permissions. This case study distinguishes my assigned work from the wider team platform.",
-    approach: ["Built a React-based interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
+    approach: ["The team delivered a React-based interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
     stack: "React · JavaScript · Node.js · Supabase · PostgreSQL · PostGIS · Leaflet · Chart.js",
     result: "Delivered a working prototype with a Nigeria map, 37 state/FCT records, dashboard views and CSV-oriented data-management workflow.",
     note: "This is a demonstration prototype. Its synthetic demonstration indicators must not be interpreted as official Nigerian energy statistics.",
@@ -112,7 +112,7 @@ const cases = {
     stack: "Excel · Data cleaning · Descriptive analysis",
     result: "Produced a structured seven-month price analysis with monthly averages and price-movement comparisons.",
     note: "This is a project analysis of selected observations, not an official CPI release or a substitute for Nigeria's published inflation statistics.",
-    links: [["View analysis workbook", "https://1drv.ms/x/c/ef7c90b6be4537af/IQAySVTpl6BiT5c_KVGmx37HAWshQVceRJx692VkHZ5F2Wg?e=anMk2e"]]
+    links: [["View analysis workbook", "https://1drv.ms/x/c/ef7c90b6be4537af/IQD8gZ_IEU7-R60SkSwKvn0HAVr5YBNyCQbOSRQh6b4Qs8s?e=eNtxe1"]]
   },
   lendly: {
     category: "Fintech prototype · Loan operations",
