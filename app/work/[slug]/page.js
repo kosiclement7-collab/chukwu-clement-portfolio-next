@@ -65,6 +65,70 @@ const cases = {
     result: "Built an integrated three-statement structure with forecast periods, DCF valuation and WACC-versus-terminal-growth sensitivity analysis.",
     note: "Open the workbook to inspect the model structure and assumptions directly.",
     links: [["View financial model","https://1drv.ms/x/c/ef7c90b6be4537af/IQBWgRhx0frqQoLo-4gidQ60AUOrCzEUsFoqxdEkVjLH-uI?e=KyMgV1"]]
+  },
+  "datapro-dashboard": {
+    category: "Web development · Data visualisation",
+    title: "DataPro Analytics Dashboard",
+    summary: "An interactive browser-based analytics dashboard for importing CSV data and exploring key metrics through charts, filters and drill-down views.",
+    context: "The project focuses on making tabular data easier to inspect without requiring a user to write queries or build charts manually.",
+    approach: [
+      "Implemented CSV import as the entry point for user-supplied datasets.",
+      "Calculated and displayed dynamic KPI summaries from imported data.",
+      "Used Chart.js to present interactive visual summaries.",
+      "Added filtering and drill-down interactions to support closer inspection."
+    ],
+    stack: "HTML · CSS · JavaScript · Chart.js",
+    result: "Delivered a browser-based dashboard prototype with CSV import, dynamic KPIs, interactive charts, filtering and drill-down analysis.",
+    note: "Use a representative CSV file when testing the import workflow; dashboard outputs depend on the structure and quality of the uploaded data.",
+    links: [["Live dashboard", "https://kosiclement7-collab.github.io/datapro-analytics-dashboard/"]]
+  },
+  "portfolio-backend-api": {
+    category: "Backend development · REST API",
+    title: "Portfolio Backend API",
+    summary: "A Node.js and Express backend service used by the portfolio contact form to process visitor enquiries.",
+    context: "The portfolio needs a backend endpoint to receive structured contact-form submissions and return a success or error response to the frontend.",
+    approach: [
+      "Implemented the service using Node.js and Express.",
+      "Exposed a REST endpoint for portfolio contact submissions.",
+      "Connected the frontend contact form to the hosted API.",
+      "Handled response states in the frontend so visitors receive feedback after an attempted submission."
+    ],
+    stack: "Node.js · Express · REST API",
+    result: "A separately hosted backend service connected to the portfolio's contact workflow.",
+    note: "The live API endpoint is provided for inspection. A successful homepage load does not by itself prove that email delivery is working; the contact workflow should be tested with an authorised test submission.",
+    links: [["Open API service", "https://chukwu-clement-portfolio-api.onrender.com"]]
+  },
+  "inflation-analysis": {
+    category: "Data analytics · Economic indicators",
+    title: "Nigeria Inflation & Cost-of-Living Analysis",
+    summary: "An Excel analysis of selected essential goods and services in Nigeria from January to July 2026, focusing on monthly averages and price movements.",
+    context: "The project examines how selected everyday prices changed across a defined seven-month period and organises the observations for easier comparison.",
+    approach: [
+      "Organised the collected price observations by month and item.",
+      "Calculated monthly average prices for comparison.",
+      "Reviewed price movements across the January–July 2026 period.",
+      "Presented the analysis in an Excel workbook for inspection."
+    ],
+    stack: "Excel · Data cleaning · Descriptive analysis",
+    result: "Produced a structured seven-month price analysis with monthly averages and price-movement comparisons.",
+    note: "This is a project analysis of selected observations, not an official CPI release or a substitute for Nigeria's published inflation statistics.",
+    links: [["View analysis workbook", "https://1drv.ms/x/c/ef7c90b6be4537af/IQAySVTpl6BiT5c_KVGmx37HAWshQVceRJx692VkHZ5F2Wg?e=anMk2e"]]
+  },
+  lendly: {
+    category: "Fintech prototype · Loan operations",
+    title: "Lendly",
+    summary: "A fintech loan-wallet prototype for tracking loan disbursements, repayments, collections and portfolio risk.",
+    context: "The prototype explores a simple workflow for monitoring loan activity and keeping key loan-operation information together.",
+    approach: [
+      "Created the application prototype using Base44.",
+      "Organised the main loan-wallet workflow around disbursements and repayments.",
+      "Included views for collections and portfolio-risk monitoring.",
+      "Published a live demonstration for product-flow inspection."
+    ],
+    stack: "Base44 · Fintech product prototyping",
+    result: "Delivered a live fintech prototype focused on loan disbursement, repayment, collections and portfolio monitoring.",
+    note: "This is a Base44-built prototype. It is presented as product prototyping work, not as a claim that the application was independently engineered from scratch with a custom backend.",
+    links: [["Open live prototype", "https://adorable-lend-flow-core.base44.app"]]
   }
 };
 
