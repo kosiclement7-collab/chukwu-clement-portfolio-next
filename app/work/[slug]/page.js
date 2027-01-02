@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 const cases = {
   "sales-dashboard": {
     category: "Data analytics · Sales performance", title: "Sales Performance Dashboard",
@@ -24,6 +26,7 @@ const cases = {
     title: "Nigeria Energy Intelligence Platform",
     summary: "A map-led prototype for exploring state-level electricity and energy indicators across Nigeria, with public dashboards and an administrative data workflow.",
     context: "The challenge called for a responsive public-facing energy intelligence experience combining a Nigeria state map, indicator visualisations, an indicator database and an administrative dataset-upload workflow.",
+    contribution: "Team project. My responsibility was Admin/Data Management Developer: the admin portal, dataset uploads, approval workflows and permissions. This case study distinguishes my assigned work from the wider team platform.",
     approach: ["Built a React-based interface with overview, state analysis, energy projects and data-management views.", "Connected the frontend to a Node.js API and Supabase PostgreSQL data store.", "Used Leaflet for the Nigeria map and Chart.js for interactive visualisations.", "Included administrator authentication and CSV upload/export workflows."],
     stack: "React · JavaScript · Node.js · Supabase · PostgreSQL · PostGIS · Leaflet · Chart.js",
     result: "Delivered a working prototype with a Nigeria map, 37 state/FCT records, dashboard views and CSV-oriented data-management workflow.",
@@ -74,14 +77,16 @@ export async function generateMetadata({ params }) {
   const project = cases[slug];
   return {
     title: project ? project.title + " | Chukwu Clement" : "Project | Chukwu Clement",
-    description: project?.summary || "Project case study by Chukwu Clement."
+    description: project?.summary || "Project case study by Chukwu Clement.",
+    alternates: { canonical: "/work/" + slug },
+    openGraph: { title: (project?.title || "Project") + " | Chukwu Clement", description: project?.summary || "Project case study by Chukwu Clement.", type: "article" }
   };
 }
 
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
   const project = cases[slug];
-  if (!project) return <main className="page-wrap case-study-page"><h1>Project not found.</h1><a className="back-link" href="/#projects">← Back to projects</a></main>;
+  if (!project) notFound();
   const preview = slug === "neip" ? "https://kosiclement7-collab.github.io/neip-energy-intelligence/" : slug === "business-dashboard" ? "https://kosiclement7-collab.github.io/dashboard-app/" : null;
   return <main className="case-study-page">
     <header className="site-header"><a className="brand" href="/"><span className="brand-mark">CC</span><span>CHUKWU CLEMENT</span></a><a className="back-link" href="/#projects">← All projects</a></header>
@@ -96,6 +101,7 @@ export default async function CaseStudyPage({ params }) {
     <div className="case-study-content page-wrap">
       <article className="case-study-body">
         <section><h2>Project context</h2><p>{project.context}</p></section>
+        {project.contribution && <section><h2>My contribution</h2><p>{project.contribution}</p></section>}
         <section><h2>Implementation overview</h2><ul>{project.approach.map((item)=><li key={item}>{item}</li>)}</ul></section>
         {project.result && <section><h2>Deliverables & outcome</h2><p>{project.result}</p></section>}
         <section><h2>Technology</h2><p>{project.stack}</p></section>
