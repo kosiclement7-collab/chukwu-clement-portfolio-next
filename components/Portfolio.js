@@ -37,9 +37,9 @@ const skills = [
 const filters = ["All","Data Analytics","Financial Modelling","Full-Stack","Web Development"];
 
 const skillIcons = {
- "Excel":"https://cdn.simpleicons.org/microsoftexcel/217346",
+ "Excel":"https://api.iconify.design/mdi/microsoft-excel.svg?color=%23217346",
  "SQL":"https://api.iconify.design/mdi/database-search.svg?color=%234169E1",
- "Power BI":"https://cdn.simpleicons.org/powerbi/F2C811",
+ "Power BI":"https://api.iconify.design/simple-icons/powerbi.svg?color=%23F2C811",
  "Python":"https://cdn.simpleicons.org/python/3776AB",
  "Data visualisation":"https://api.iconify.design/mdi/chart-box-outline.svg?color=%230D9488",
  "Data quality":"https://api.iconify.design/mdi/clipboard-check-outline.svg?color=%23D97706",
@@ -60,7 +60,12 @@ const skillIcons = {
  "Project management":"https://api.iconify.design/mdi/clipboard-list-outline.svg?color=%237C3AED"
 };
 function SkillTag({name}) {
- return <span className="skill-tag"><img src={skillIcons[name]} alt="" aria-hidden="true" loading="lazy"/><span>{name}</span></span>;
+ const [iconFailed,setIconFailed] = useState(false);
+ const fallback = name === "Excel" ? "XLS" : name === "Power BI" ? "PBI" : "•";
+ return <span className="skill-tag">
+  {iconFailed ? <span className="skill-icon-fallback" aria-hidden="true">{fallback}</span> : <img src={skillIcons[name]} alt="" aria-hidden="true" loading="lazy" onError={()=>setIconFailed(true)}/>}
+  <span>{name}</span>
+ </span>;
 }
 
 
